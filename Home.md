@@ -1,0 +1,41 @@
+# Confluence Protractor Base
+The Confluence&reg; Protractor Base is a simple solution to implement und run UI tests for [Atlassian&reg; Confluence&reg;](https://www.atlassian.com/software/confluence).
+It provides basic functionality like creating pages, spaces, users and groups as well as login, authenticate as admin and open pages.  
+
+# Installation
+`npm install confluence-protractor-base`
+
+# First Steps
+1. Start a [local Confluence instance](#localConf)
+1. Checkout the project and switch to the directory
+1. Install requirements\
+ `npm install`
+1. Update [webdriver manager](https://github.com/angular/webdriver-manager)\
+ `webdriver-update`
+1. Start the webdriver manager\
+ `./node_modules/.bin/webdriver-manager start --seleniumPort 4444`
+1. run UI tests in another console window (e2e means End-to-End)\
+`npm run test-e2e`
+
+# Local Confluence instance<a name="localConf"></a>
+First of all you need a local Confluence instance. 
+
+The instance should be locally available under <http://confluence:8090>\
+Note: There may be changes needed in the `/etc/hosts` file\
+`127.0.0.1      confluence`
+
+This can be done via the Atlassian SDK or with a Docker container
+
+## Atlassian SDK
+Start a local Confluence test instance using the [Atlassian&reg; SDK](https://developer.atlassian.com/docs/getting-started/set-up-the-atlassian-plugin-sdk-and-build-a-project)
+
+`atlas-run-standalone --product confluence --http-port 8090 --server confluence --context-path ROOT --jvmargs "-Xms4g -Xmx4g -server"
+`
+
+# Supported Platforms
+We have tested the confluence-protractor-base with 
+* Confluence 5.7 - 6.3
+* PSQL, MYSQL, MSSQL
+
+# Troubleshooting
+See [Issues](https://github.com/seibert-media/confluence-protractor-base/issues)
